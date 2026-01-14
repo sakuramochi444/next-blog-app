@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wall: #f8fafc;
+
+  /* 1. サカナの泳ぐアニメーションを定義 */
+  @keyframes swim {
+    0%,
+    100% {
+      transform: translateX(0) rotate(0);
+    }
+    50% {
+      transform: translateX(3px) rotate(-12deg);
+    }
+  }
+  --animate-swim: swim 3s ease-in-out infinite;
+}
+
+/* 2. ナビゲーションリンクの下線アニメーション */
+@utility nav-link {
+  position: relative;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  color: var(--color-slate-500);
+  font-weight: 700;
+  transition: color 0.3s;
+
+  &:hover {
+    color: var(--color-slate-900);
+  }
+
+  /* 下線の土台 */
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-blue-600);
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+/* ポスターの立体感を定義 */
+@utility poster-card {
+  position: relative;
+  background-color: white;
+  transition: all 0.3s ease;
+  /* 厚紙のような影 */
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 10px 20px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* globals.css */
+@utility admin-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-slate-200);
+  background-color: white;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    border-color: var(--color-blue-500);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+}
+
+@utility admin-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  color: var(--color-slate-700);
+  letter-spacing: -0.025em;
+}
+
+@utility admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid var(--color-slate-200);
+  background-color: white;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s;
+
+  &:focus {
+    border-color: var(--color-blue-500);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+
+  &::placeholder {
+    color: var(--color-slate-300);
+    font-weight: 400;
+  }
+}
+
+/* マスキングテープ風の装飾 */
+@utility tape-decoration {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 80px;
+  height: 24px;
+  background-color: rgba(203, 213, 225, 0.6); /* slate-300相当 */
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
