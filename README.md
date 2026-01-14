@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# next-blog-app
 
-## Getting Started
+Next.js (App Router), TypeScript, Prisma, PostgreSQL, Tailwind CSS, Supabase を使用して構築された、モダンなブログアプリケーションです。
 
-First, run the development server:
+## 概要
+
+このプロジェクトは、Next.js の App Router を活用し、パフォーマンスと開発者体験を重視したブログプラットフォームです。Prisma による型安全なデータベースアクセスと、Supabase によるファイルストレージ管理を特徴としています。
+
+## 主な機能
+
+- ⚡ **高速なレンダリング**: Next.js の App Router による最適化されたレンダリング。
+- 🔒 **型安全性**: TypeScript と Prisma により、開発全体で型安全性を保証。
+- 🗃️ **データベース管理**: Prisma ORM を使用した、効率的で安全なデータベース操作。
+- 🖼️ **ファイルストレージ**: Supabase Storage を利用した、画像のアップロードおよび管理機能。
+- 🎨 **モダンな UI**: Tailwind CSS を使用した、クリーンでカスタマイズしやすいデザイン。
+- 📱 **レスポンシブデザイン**: モバイルからデスクトップまで、あらゆるデバイスに対応。
+
+## 使用技術
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **ORM**: [Prisma](https://www.prisma.io/)
+- **Database**: [PostgreSQL](https://www.postgresql.org/)
+- **File Storage**: [Supabase](https://supabase.io/)
+- **Icons**: [FontAwesome](https://fontawesome.com/)
+
+## セットアップ手順
+
+### 1. リポジトリのクローン
+
+```bash
+git clone https://github.com/sakuramochi444/next-blog-app.git
+cd next-blog-app
+```
+
+### 2. 依存関係のインストール
+
+プロジェクトでは npm を使用しています。
+
+```bash
+npm install
+```
+
+### 3. 環境変数の設定
+
+ルートディレクトリに `.env.local` ファイルを作成し、以下の変数を設定してください。
+
+```env
+# PostgreSQL データベースへの接続情報
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+
+# Supabase プロジェクトの情報
+NEXT_PUBLIC_SUPABASE_URL="YOUR_SUPABASE_URL"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
+```
+
+### 4. データベースのセットアップ
+
+以下のコマンドを実行して、データベースのスキーマを同期します。
+
+```bash
+npx prisma migrate dev
+```
+
+### 5. 初期データの投入 (任意)
+
+サンプルデータをデータベースに投入する場合は、以下のコマンドを実行します。
+
+```bash
+npx prisma db seed
+```
+
+### 6. 開発サーバーの起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) を開き、アプリケーションが動作していることを確認してください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 利用可能なスクリプト
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev`: 開発サーバーを起動します。
+- `npm run build`: 本番用にプロジェクトをビルドします。
+- `npm run start`: ビルドされた本番サーバーを起動します。
+- `npm run lint`: ESLint を使用してコードの静的解析を実行します。
+- `npx prisma studio`: Prisma Studio を起動し、GUI でデータベースを閲覧・編集できます。
 
-## Learn More
+## ディレクトリ構造 (主要部分)
 
-To learn more about Next.js, take a look at the following resources:
+```
+.
+├── prisma/
+│   ├── schema.prisma   # Prisma のスキーマ定義ファイル
+│   └── seed.ts         # 初期投入データ用のスクリプト
+├── public/             # 静的ファイル (画像など)
+└── src/
+    ├── app/            # Next.js の App Router
+    │   ├── api/        # API ルート
+    │   ├── _components/# 共通 UI コンポーネント
+    │   └── (routes)/   # 各ページのディレクトリ
+    ├── lib/
+    │   └── prisma.ts   # Prisma Client のインスタンス
+    └── utils/
+        └── supabase.ts # Supabase Client のインスタンス
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ライセンス
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+このプロジェクトは [MIT ライセンス](LICENSE) のもとで公開されています。

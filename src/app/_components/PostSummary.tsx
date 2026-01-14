@@ -17,6 +17,7 @@ const PostSummary: React.FC<Props> = ({ post }) => {
               src={post.coverImage.url}
               alt={post.title}
               fill
+              unoptimized // ← これを追加してテスト
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
           ) : (

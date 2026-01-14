@@ -46,8 +46,9 @@ const Page: React.FC = () => {
               url:
                 rawPost.coverImageURL ||
                 "https://placehold.jp/24/cccccc/ffffff/400x225.png?text=No%20Image",
-              width: 1000,
-              height: 1000,
+              // width と height はもう使わない、もしくはダミーにする
+              width: 800,
+              height: 450,
             },
             createdAt: rawPost.createdAt,
             categories: rawPost.categories.map((c) => ({
